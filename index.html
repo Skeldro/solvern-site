@@ -151,6 +151,35 @@ footer p + p {
   margin-top: 0.35rem;
 }
 </style>
+<!-- Structured data: the same Organization node weeksort.com names as its
+     publisher, and the product by the @id weeksort.com gives it. The CSP in
+     _headers admits this block by the SHA-256 of its exact text, so after any
+     change between the two tags, recompute the hash there (the command is in
+     _headers). Browsers would not notice a stale hash; validators that hold
+     the block to the CSP would report it. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://solvern.dev#org",
+      "name": "Solvern",
+      "url": "https://solvern.dev",
+      "owns": { "@id": "https://weeksort.com#software" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://weeksort.com#software",
+      "name": "Weeksort",
+      "url": "https://weeksort.com/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, Android",
+      "publisher": { "@id": "https://solvern.dev#org" }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -166,11 +195,8 @@ footer p + p {
     <h2 id="services">What we make</h2>
     <ul>
       <li>
-        <!-- PRODUCT NAME: this is the one place the shift-scheduling product is
-             named. When the name is chosen, replace the words inside the <strong>
-             below and change nothing else. -->
-        <p><strong>Shift scheduling</strong> for caf&eacute;s, restaurants, shops and small crews. The manager builds the week. Staff say when they can and can&rsquo;t work, and what they would prefer. The schedule fills itself. Everyone sees their week on the web or on an Android phone.</p>
-        <p class="status">In private pilot.</p>
+        <p><strong><a href="https://weeksort.com/">Weeksort</a></strong> is employee scheduling software for small teams: draw the week&rsquo;s shifts and it fills them in seconds, within your rules.</p>
+        <p class="status">Live and open to everyone. The Android app for staff has been on <a href="https://play.google.com/store/apps/details?id=dev.solvern.weeksort">Google Play</a> since 14 October 2026.</p>
       </li>
       <li>
         <p><strong>Appointment booking</strong> for service businesses.</p>

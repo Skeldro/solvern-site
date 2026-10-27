@@ -1,9 +1,17 @@
 # Cloudflare Pages response headers for every path. The page is one HTML file
-# with an inline <style> and an inline SVG favicon, no scripts, no images from
-# anywhere, so the policy can refuse everything else.
+# with an inline <style>, an inline SVG favicon and one JSON-LD data block, no
+# JavaScript, no images from anywhere, so the policy can refuse everything else.
+#
+# script-src names the JSON-LD block by the SHA-256 of its exact text and admits
+# nothing else. Browsers never run a data block and do not hold it to script-src;
+# some validators and scanners do, and the hash satisfies them without opening
+# the policy (that text is not valid JavaScript). After any change between
+# <script type="application/ld+json"> and </script>, print the new value from
+# this directory and put it in place of the old one:
+#   python3 -c 'import re,hashlib,base64;s=open("index.html",encoding="utf-8").read();t=re.search(r"<script type=\"application/ld\+json\">(.*?)</script>",s,re.S).group(1);print("sha256-"+base64.b64encode(hashlib.sha256(t.encode()).digest()).decode())'
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-Oqc+rM06g4EIxAjBTZW25AO3zHYTS4GvclU/Jv4KsBw='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
