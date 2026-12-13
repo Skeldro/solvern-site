@@ -4,7 +4,7 @@ The Solvern company site: static HTML, no JavaScript, no external resources.
 Served by Cloudflare Pages from this repository — every push to `main` deploys,
 and nothing is built on deploy: the files are served as they are committed.
 
-- `index.html` — the company page (inline CSS, inline SVG favicon, a JSON-LD block naming Solvern, Weeksort and the Dashcam app, light and dark via `prefers-color-scheme`). Written by hand.
+- `index.html` — the company page (inline CSS, inline SVG favicon, a JSON-LD block naming Solvern, Weeksort, the Dashcam app and Weeksort Hours, light and dark via `prefers-color-scheme`). Written by hand.
 - `dashcam/` — the page for the Android app "Dashcam — Private Recorder", in the twelve languages Weeksort ships in: `dashcam/index.html` is English, `dashcam/<lang>/index.html` the others, plus the page's four images. **The HTML here is generated — do not edit it by hand.**
 - `src/` — what the Dashcam pages are generated from:
   - `src/dashcam/page.tmpl` — the one page template
@@ -34,6 +34,14 @@ When the app is live on Google Play: set `"live": true` and today's date in
 `src/dashcam/site.json`, run the script (every page then shows a "Get it on
 Google Play" link in place of the "coming" line), and update the Dashcam entry's
 status line in `index.html` by hand.
+
+Weeksort Hours (the free hours and pay tracker for Android) has an entry on the
+company page only; its own pages live on weeksort.com, at `/tools/hours-tracker/`,
+and are not served until Weeksort ships them. When they are up, make the entry's
+name a link to `https://weeksort.com/tools/hours-tracker/` and give its JSON-LD
+node that `url`; when the app is on Google Play, change its status line and add
+the Play link (`https://play.google.com/store/apps/details?id=dev.solvern.weeksort.hours`).
+Run `python3 src/build.py` after either, for the hash.
 
 To preview locally: `python3 -m http.server` in this directory and open
 `http://localhost:8000/dashcam/` (the pages use root-relative addresses, so
