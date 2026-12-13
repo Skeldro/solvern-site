@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://solvern.dev/sitemap.xml

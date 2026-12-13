@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashcam — Private Recorder: تطبيق كاميرا سيارة خاص لنظام Android</title>
+<meta name="description" content="تطبيق مجاني لنظام Android يحوّل هاتفك إلى كاميرا سيارة (داش كام): تسجيل دوري، كاميرا أمامية وخلفية، وGPS اختياري. بلا سحابة ولا حساب ولا إعلانات، والمقاطع تبقى على هاتفك.">
+<link rel="canonical" href="https://solvern.dev/dashcam/ar/">
+<link rel="alternate" hreflang="en" href="https://solvern.dev/dashcam/">
+<link rel="alternate" hreflang="es" href="https://solvern.dev/dashcam/es/">
+<link rel="alternate" hreflang="fr" href="https://solvern.dev/dashcam/fr/">
+<link rel="alternate" hreflang="pt" href="https://solvern.dev/dashcam/pt/">
+<link rel="alternate" hreflang="pl" href="https://solvern.dev/dashcam/pl/">
+<link rel="alternate" hreflang="ru" href="https://solvern.dev/dashcam/ru/">
+<link rel="alternate" hreflang="uk" href="https://solvern.dev/dashcam/uk/">
+<link rel="alternate" hreflang="zh-Hans" href="https://solvern.dev/dashcam/zh-Hans/">
+<link rel="alternate" hreflang="ja" href="https://solvern.dev/dashcam/ja/">
+<link rel="alternate" hreflang="ko" href="https://solvern.dev/dashcam/ko/">
+<link rel="alternate" hreflang="ar" href="https://solvern.dev/dashcam/ar/">
+<link rel="alternate" hreflang="he" href="https://solvern.dev/dashcam/he/">
+<link rel="alternate" hreflang="x-default" href="https://solvern.dev/dashcam/">
+<meta property="og:title" content="Dashcam — Private Recorder: تطبيق كاميرا سيارة خاص لنظام Android">
+<meta property="og:description" content="تطبيق مجاني لنظام Android يحوّل هاتفك إلى كاميرا سيارة (داش كام): تسجيل دوري، كاميرا أمامية وخلفية، وGPS اختياري. بلا سحابة ولا حساب ولا إعلانات، والمقاطع تبقى على هاتفك.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://solvern.dev/dashcam/ar/">
+<meta property="og:image" content="https://solvern.dev/dashcam/og.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6b62'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='21' fill='%23fbfaf8'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #fbfaf8;
+  --ink: #1a1a19;
+  --muted: #5c5b57;
+  --accent: #0f6b62;
+  --rule: #d9d6cf;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16171a;
+    --ink: #eceae5;
+    --muted: #a3a099;
+    --accent: #6fd3c2;
+    --rule: #34363b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0 auto;
+  max-width: 46rem;
+  padding: clamp(2rem, 7vw, 5rem) clamp(1.25rem, 6vw, 3rem) 3rem;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Nimbus Roman", "Liberation Serif", "DejaVu Serif", serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 40em) {
+  body { font-size: 1.125rem; }
+}
+
+.sans, h2, .langs {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.home {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.home a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.home a:hover {
+  color: var(--accent);
+}
+
+.app {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: clamp(2rem, 6vw, 3.5rem);
+}
+
+.app img {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 22%;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.875rem, 7.5vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+}
+
+.mark {
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  margin: 1.75rem 0 0;
+  background: var(--accent);
+}
+
+.lead {
+  margin: 2.25rem 0 0;
+}
+
+.status {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.get {
+  margin: 1.75rem 0 0;
+}
+
+.get a {
+  display: inline-block;
+  padding: 0.6rem 1.15rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.get a:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.shots {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(0.75rem, 3vw, 1.5rem);
+  margin: 2.75rem 0 0;
+}
+
+/* min-width lets the two shrink side by side on a narrow phone; without it a
+   flex item never goes below its own width and the second one is cut off. */
+.shots img {
+  display: block;
+  flex: 0 1 15rem;
+  min-width: 0;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+}
+
+main > section {
+  margin-top: clamp(3rem, 8vw, 4.5rem);
+}
+
+h2 {
+  margin: 0 0 1.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.features li + li,
+.notes li + li {
+  margin-top: 1.35rem;
+}
+
+h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+section p {
+  margin: 0;
+}
+
+section p + h3 {
+  margin-top: 1.6rem;
+}
+
+section p + p {
+  margin-top: 1.1rem;
+}
+
+strong, dt {
+  font-weight: 700;
+}
+
+dl {
+  margin: 0;
+}
+
+dt + dd {
+  margin: 0.3rem 0 0;
+}
+
+dd + dt {
+  margin-top: 1.6rem;
+}
+
+.aside {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+footer {
+  margin-top: clamp(3.5rem, 10vw, 6rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer p + p {
+  margin-top: 0.35rem;
+}
+
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin: 0.6rem 0 1.5rem;
+  font-size: 0.875rem;
+}
+
+.langs [aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Tracking pulls joined Arabic letters apart, and does nothing useful for
+   scripts without capitals. */
+:lang(ar) h2, :lang(he) h2 {
+  letter-spacing: 0;
+}
+</style>
+<!-- Structured data. The CSP in _headers admits this block by the SHA-256 of
+     its exact text; src/build.py recomputes every page's hash when it writes
+     the pages, so do not edit this file by hand (see README.md). -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "@id": "https://solvern.dev/dashcam/#app",
+  "name": "Dashcam — Private Recorder",
+  "url": "https://solvern.dev/dashcam/ar/",
+  "description": "تطبيق مجاني لنظام Android يحوّل هاتفك إلى كاميرا سيارة (داش كام): تسجيل دوري، كاميرا أمامية وخلفية، وGPS اختياري. بلا سحابة ولا حساب ولا إعلانات، والمقاطع تبقى على هاتفك.",
+  "operatingSystem": "Android",
+  "applicationCategory": "UtilitiesApplication",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "image": "https://solvern.dev/dashcam/icon.png",
+  "screenshot": [
+    "https://solvern.dev/dashcam/menu.png",
+    "https://solvern.dev/dashcam/settings.png"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://solvern.dev#org",
+    "name": "Solvern",
+    "url": "https://solvern.dev"
+  }
+}
+</script>
+</head>
+<body>
+
+<header>
+  <p class="home"><a href="/" lang="en" dir="ltr">Solvern</a></p>
+  <div class="app">
+    <img src="/dashcam/icon.png" width="192" height="192" alt="">
+    <h1 lang="en" dir="ltr">Dashcam — Private Recorder</h1>
+  </div>
+  <span class="mark" aria-hidden="true"></span>
+</header>
+
+<main>
+  <p class="lead">تطبيق مجاني لنظام Android يحوّل هاتفك إلى كاميرا سيارة (داش كام) ويحتفظ بكل مقطع على الهاتف نفسه. بلا سحابة ولا حساب ولا إعلانات. والتطبيق لا يستخدم الإنترنت إطلاقًا.</p>
+  <p class="status">قريبًا على Google Play. أُرسل التطبيق في 12 ديسمبر 2026 وهو بانتظار مراجعة Google.</p>
+  <p class="status">مجاني، بلا إعلانات ولا شيء تشتريه. يتطلب Android 8.0 أو أحدث.</p>
+
+  <div class="shots">
+    <img src="/dashcam/menu.png" width="540" height="918" alt="الشاشة الرئيسية للتطبيق، وفيها أزرار لبدء التسجيل وإيقافه وعرض التسجيلات السابقة وفتح الإعدادات ودعم التطبيق.">
+    <img src="/dashcam/settings.png" width="540" height="918" loading="lazy" alt="شاشة الإعدادات: جودة التسجيل (480p أو 720p أو 1080p)، ومقدار سجل التسجيل المحتفظ به، ومدة المقطع، واتجاه الفيديو.">
+  </div>
+
+  <section aria-labelledby="features">
+    <h2 id="features">ماذا يفعل التطبيق</h2>
+    <ul class="features">
+      <li><strong>التسجيل الدوري.</strong> يسجّل الطريق باستمرار ضمن مساحة تخزين محددة تختارها أنت، من 200 MB إلى 16 GB. وعندما تمتلئ، تحل المقاطع الجديدة محل الأقدم، فلا يمتلئ هاتفك بسبب التسجيل.</li>
+      <li><strong>حماية مقطع.</strong> بنقرة واحدة يبقى المقطع خارج الدورة حتى تحذفه بنفسك. وللمقاطع المحمية قائمة خاصة بها.</li>
+      <li><strong>الكاميرا الأمامية والخلفية.</strong> سجّل داخل المقصورة إلى جانب الطريق، على الهواتف القادرة على تشغيل الكاميرتين معًا.</li>
+      <li><strong>يواصل التسجيل في الخلفية.</strong> حتى مع إطفاء الشاشة أو ظهور تطبيق ملاحة أمامه، يستمر التسجيل، ويظهر إشعار يبيّن أنه يعمل. وإذا أوقف النظام التطبيق في منتصف الرحلة، يبدأ التسجيل من جديد.</li>
+      <li><strong>الجودة والحرارة.</strong> اختر 480p أو 720p أو 1080p. وإذا سخن الهاتف، يتخلى التطبيق أولًا عن الإضافات (الكاميرا الأمامية والصوت)، ثم يخفض جودة الفيديو تدريجيًا، ويعيدها كلها عندما يبرد الهاتف. أما الكاميرا الرئيسية فتواصل التسجيل طوال الوقت.</li>
+      <li><strong>وسم GPS اختياري.</strong> يمكن لكل مقطع أن يحفظ مكان تسجيله. ويظهر الموقع في التطبيق وفوق الفيديو أثناء التشغيل.</li>
+      <li><strong>صوت اختياري.</strong> سجّل الصوت مع الفيديو إن رغبت في ذلك.</li>
+      <li><strong>يسألك عند ركوب السيارة.</strong> اختر Bluetooth سيارتك، فيعرض عليك التطبيق بدء التسجيل عند اتصال الهاتف بها، وإيقافه عند انقطاع الاتصال. هو يسأل فقط: لا يبدأ شيء ولا يتوقف حتى تنقر.</li>
+      <li><strong>المراجعة والمشاركة.</strong> شغّل المقاطع وأضف إليها ملاحظات وشاركها واحذفها من داخل التطبيق. تُجمَّع المقاطع حسب اليوم، ويمكنك تحديد عدة مقاطع دفعة واحدة.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">كيف يعمل</h2>
+    <h3>دورة التسجيل</h3>
+    <p>يُحفظ الفيديو على شكل سلسلة من المقاطع، مدة كل منها بين 5 و30 دقيقة، وأنت تختار المدة، وتستمر الكاميرا في العمل من مقطع إلى الذي يليه. ولا يجوز أن تشغل المقاطع معًا من المساحة أكثر مما تسمح به، من 200 MB إلى 16 GB. وعندما يتجاوز مجموعها هذا الحد تُحذف المقاطع الأقدم لإفساح المجال، فتحتفظ الدورة دائمًا بآخر ما قطعته من طريق. كما يترك التطبيق هامشًا من المساحة الفارغة في الهاتف دون مساس: فإذا أوشكت مساحة الهاتف نفسه على النفاد، تُحذف المقاطع الأقدم في وقت أبكر. ويبقى أحدث مقطع محفوظًا دائمًا.</p>
+    <h3>المقاطع المحمية</h3>
+    <p>حماية المقطع تُخرجه من الدورة. والمقطع المحمي لا يُحتسب ضمن حجم الدورة ولا يُحذف تلقائيًا أبدًا: يبقى حتى تحذفه أنت أو تعيده إلى الدورة. وإذا أجريت الحماية أثناء التسجيل، فإن المقطع الذي يجري تسجيله في تلك اللحظة يُحتفظ به عند انتهائه. وإذا كان الهاتف ممتلئًا أكثر من أن يتسع لمقطع محمي آخر، يخبرك التطبيق ويترك المقطع في الدورة.</p>
+    <h3>الحرارة</h3>
+    <p>تسجيل الفيديو خلف الزجاج الأمامي يسخّن الهاتف، لذا يتابع التطبيق مستوى الحرارة الذي يبلغ عنه نظام Android. وعلى الإعداد العادي، عندما ترتفع حرارة الهاتف يوقف التطبيق مؤقتًا الكاميرا الأمامية والصوت أولًا. وإذا ازدادت الحرارة أكثر، يخفض جودة الفيديو درجة بعد درجة، من 1080p إلى 720p ثم إلى 480p. ويبيّن إشعار ما أُوقف مؤقتًا، ويعود كل شيء من تلقاء نفسه عندما يبرد الهاتف. أما الكاميرا الرئيسية فلا تتوقف بسبب الحرارة أبدًا. ويمكنك أن تختار السماح للهاتف بحرارة أعلى قبل إيقاف أي شيء، أو ألا يوقف التطبيق شيئًا إطلاقًا؛ وينبهك التطبيق قبل أن يقبل أيًّا من الخيارين، لأن الهاتف الذي يسخن أكثر من اللازم قد يطفئ نفسه.</p>
+    <h3>عندما يتوقف التسجيل بسبب طارئ</h3>
+    <p>يُكتب الفيديو في التخزين كل بضع ثوانٍ أثناء تسجيله، لا عند انتهاء المقطع. فإذا نفدت البطارية أو أُغلق التطبيق، لا يضيع سوى آخر ثانية أو ثانيتين، ويظهر المقطع غير المكتمل في قائمتك عند بدء التسجيل في المرة التالية. وإذا استحوذ تطبيق آخر على الكاميرا، يستمر التسجيل عندما تصبح الكاميرا متاحة من جديد، بشرط أن يحدث ذلك خلال بضع دقائق. وإذا أغلق النظام التطبيق أثناء الرحلة، يحاول التطبيق بدء التسجيل من جديد ويخبرك إن لم يستطع. وبعد إعادة تشغيل الهاتف، لا يبدأ التسجيل إلا عندما تبدأه أنت. وكلما تعذّر استمرار التسجيل، يتوقف التطبيق ويعرض إشعارًا.</p>
+    <h3>الموقع</h3>
+    <p>إذا شغّلت الموقع، يسجّل التطبيق موضع الهاتف نحو كل 30 ثانية أثناء التسجيل، ويحفظه في ملف نصي صغير بجانب المقطع. وأثناء التشغيل يظهر الموضع فوق الفيديو. وعندما تشارك مقطعًا يُرسَل هذا الملف معه. ومع إيقاف الموقع لا تحمل المقاطع أي موضع على الإطلاق.</p>
+  </section>
+
+  <section aria-labelledby="privacy">
+    <h2 id="privacy">الخصوصية</h2>
+    <p>ليس للتطبيق إذن الوصول إلى الإنترنت، فلا يمكنه إرسال أي شيء إلى أي جهة. لا حساب ولا سحابة ولا إعلانات ولا تحليلات.</p>
+    <p>يبقى الفيديو والمواقع والملاحظات في مساحة التخزين الخاصة بالتطبيق على هاتفك. ولا يغادر المقطع الهاتف إلا عندما تشاركه أنت بنفسك.</p>
+    <p><a href="https://skeldro.github.io/dashcam-privacy/" hreflang="en">اقرأ سياسة الخصوصية</a> <span class="aside">(بالإنجليزية)</span></p>
+  </section>
+
+  <section aria-labelledby="notes">
+    <h2 id="notes">معلومات مفيدة</h2>
+    <ul class="notes">
+      <li>الهاتف الذي يصوّر عبر الزجاج الأمامي تحت الشمس ترتفع حرارته. وفي الأيام شديدة الحرارة قد يخفض التطبيق جودة الفيديو ليواصل التسجيل. والجودة 720p هي التوازن الموصى به.</li>
+      <li>المقاطع محفوظة داخل التطبيق، وإلغاء تثبيت التطبيق يحذفها، لذا شارك أولًا كل ما تريد الاحتفاظ به.</li>
+      <li>تختلف القواعد المتعلقة بالتصوير من السيارة، وبخاصة تسجيل الصوت، من مكان إلى آخر. تحقق مما ينطبق في المكان الذي تقود فيه.</li>
+      <li>شاشات التطبيق نفسه بالإنجليزية.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="faq">
+    <h2 id="faq">أسئلة</h2>
+    <dl>
+      <dt>كم من الفيديو يتسع؟</dt>
+      <dd>نحو 57 دقيقة لكل غيغابايت عند 480p، و24 دقيقة عند 720p، و14 دقيقة عند 1080p. هذه الأرقام لكاميرا الطريق وحدها، وتسجيل المقصورة أيضًا يستهلك مساحة أكبر.</dd>
+      <dt>هل يسجّل والشاشة مطفأة؟</dt>
+      <dd>نعم. يستمر التسجيل والشاشة مطفأة، أو الهاتف مقفل، أو تطبيق آخر مفتوح.</dd>
+      <dt>ماذا لو انطفأ الهاتف في منتصف الرحلة؟</dt>
+      <dd>يُحفظ الفيديو أثناء تسجيله، لا عند نهاية المقطع. فيبقى ما صُوّر حتى تلك اللحظة، ويظهر في مقاطعك عند بدء التسجيل في المرة التالية.</dd>
+      <dt>هل يحتاج إلى إنترنت أو حساب؟</dt>
+      <dd>لا. يعمل دون اتصال بالكامل، ولا يوجد ما تسجّل فيه.</dd>
+      <dt>أين مقاطعي؟</dt>
+      <dd>داخل التطبيق، على الهاتف. لنسخ مقطع إلى مكان آخر، استخدم Share (مشاركة) في قائمة المقاطع: يُرسَل المقطع بصيغة MP4 قياسية تستطيع تطبيقات أخرى فتحها.</dd>
+      <dt>هل هو مجاني فعلًا؟</dt>
+      <dd>نعم. لا إعلانات ولا شيء تشتريه.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <nav aria-label="هذه الصفحة بلغات أخرى">
+    <ul class="langs">
+      <li><a href="/dashcam/" lang="en" dir="ltr" hreflang="en">English</a></li>
+      <li><a href="/dashcam/es/" lang="es" dir="ltr" hreflang="es">Español</a></li>
+      <li><a href="/dashcam/fr/" lang="fr" dir="ltr" hreflang="fr">Français</a></li>
+      <li><a href="/dashcam/pt/" lang="pt" dir="ltr" hreflang="pt">Português</a></li>
+      <li><a href="/dashcam/pl/" lang="pl" dir="ltr" hreflang="pl">Polski</a></li>
+      <li><a href="/dashcam/ru/" lang="ru" dir="ltr" hreflang="ru">Русский</a></li>
+      <li><a href="/dashcam/uk/" lang="uk" dir="ltr" hreflang="uk">Українська</a></li>
+      <li><a href="/dashcam/zh-Hans/" lang="zh-Hans" dir="ltr" hreflang="zh-Hans">简体中文</a></li>
+      <li><a href="/dashcam/ja/" lang="ja" dir="ltr" hreflang="ja">日本語</a></li>
+      <li><a href="/dashcam/ko/" lang="ko" dir="ltr" hreflang="ko">한국어</a></li>
+      <li><span aria-current="page" lang="ar" dir="rtl">العربية</span></li>
+      <li><a href="/dashcam/he/" lang="he" dir="rtl" hreflang="he">עברית</a></li>
+    </ul>
+  </nav>
+  <!-- Each half is isolated so that, on a right-to-left page, the Latin words
+       of one do not run together with the other's. -->
+  <p><bdi><a href="/">من تطوير Solvern</a></bdi> &middot; <bdi>&copy; 2026 Solvern</bdi></p>
+  <p>لا يضع هذا الموقع ملفات تعريف ارتباط ولا يشغّل أي أدوات تتبع.</p>
+</footer>
+
+</body>
+</html>

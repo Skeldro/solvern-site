@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{t.title}}</title>
+<meta name="description" content="{{t.description}}">
+<link rel="canonical" href="{{url}}">
+{{hreflang_links}}
+<meta property="og:title" content="{{t.title}}">
+<meta property="og:description" content="{{t.description}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="https://solvern.dev/dashcam/og.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6b62'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='21' fill='%23fbfaf8'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #fbfaf8;
+  --ink: #1a1a19;
+  --muted: #5c5b57;
+  --accent: #0f6b62;
+  --rule: #d9d6cf;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16171a;
+    --ink: #eceae5;
+    --muted: #a3a099;
+    --accent: #6fd3c2;
+    --rule: #34363b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0 auto;
+  max-width: 46rem;
+  padding: clamp(2rem, 7vw, 5rem) clamp(1.25rem, 6vw, 3rem) 3rem;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Nimbus Roman", "Liberation Serif", "DejaVu Serif", serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 40em) {
+  body { font-size: 1.125rem; }
+}
+
+.sans, h2, .langs {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.home {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.home a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.home a:hover {
+  color: var(--accent);
+}
+
+.app {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: clamp(2rem, 6vw, 3.5rem);
+}
+
+.app img {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 22%;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.875rem, 7.5vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+}
+
+.mark {
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  margin: 1.75rem 0 0;
+  background: var(--accent);
+}
+
+.lead {
+  margin: 2.25rem 0 0;
+}
+
+.status {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.get {
+  margin: 1.75rem 0 0;
+}
+
+.get a {
+  display: inline-block;
+  padding: 0.6rem 1.15rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.get a:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.shots {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(0.75rem, 3vw, 1.5rem);
+  margin: 2.75rem 0 0;
+}
+
+/* min-width lets the two shrink side by side on a narrow phone; without it a
+   flex item never goes below its own width and the second one is cut off. */
+.shots img {
+  display: block;
+  flex: 0 1 15rem;
+  min-width: 0;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+}
+
+main > section {
+  margin-top: clamp(3rem, 8vw, 4.5rem);
+}
+
+h2 {
+  margin: 0 0 1.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.features li + li,
+.notes li + li {
+  margin-top: 1.35rem;
+}
+
+h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+section p {
+  margin: 0;
+}
+
+section p + h3 {
+  margin-top: 1.6rem;
+}
+
+section p + p {
+  margin-top: 1.1rem;
+}
+
+strong, dt {
+  font-weight: 700;
+}
+
+dl {
+  margin: 0;
+}
+
+dt + dd {
+  margin: 0.3rem 0 0;
+}
+
+dd + dt {
+  margin-top: 1.6rem;
+}
+
+.aside {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+footer {
+  margin-top: clamp(3.5rem, 10vw, 6rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer p + p {
+  margin-top: 0.35rem;
+}
+
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin: 0.6rem 0 1.5rem;
+  font-size: 0.875rem;
+}
+
+.langs [aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Tracking pulls joined Arabic letters apart, and does nothing useful for
+   scripts without capitals. */
+:lang(ar) h2, :lang(he) h2 {
+  letter-spacing: 0;
+}
+</style>
+<!-- Structured data. The CSP in _headers admits this block by the SHA-256 of
+     its exact text; src/build.py recomputes every page's hash when it writes
+     the pages, so do not edit this file by hand (see README.md). -->
+<script type="application/ld+json">{{jsonld}}</script>
+</head>
+<body>
+
+<header>
+  <p class="home"><a href="/" lang="en" dir="ltr">Solvern</a></p>
+  <div class="app">
+    <img src="/dashcam/icon.png" width="192" height="192" alt="">
+    <h1 lang="en" dir="ltr">Dashcam — Private Recorder</h1>
+  </div>
+  <span class="mark" aria-hidden="true"></span>
+</header>
+
+<main>
+  <p class="lead">{{t.lead}}</p>
+{{status_block}}
+  <p class="status">{{t.requirements}}</p>
+
+  <div class="shots">
+    <img src="/dashcam/menu.png" width="540" height="918" alt="{{t.shot_menu_alt}}">
+    <img src="/dashcam/settings.png" width="540" height="918" loading="lazy" alt="{{t.shot_settings_alt}}">
+  </div>
+
+  <section aria-labelledby="features">
+    <h2 id="features">{{t.h_features}}</h2>
+    <ul class="features">
+      <li><strong>{{t.f_loop_t}}</strong> {{t.f_loop_b}}</li>
+      <li><strong>{{t.f_protect_t}}</strong> {{t.f_protect_b}}</li>
+      <li><strong>{{t.f_cameras_t}}</strong> {{t.f_cameras_b}}</li>
+      <li><strong>{{t.f_background_t}}</strong> {{t.f_background_b}}</li>
+      <li><strong>{{t.f_heat_t}}</strong> {{t.f_heat_b}}</li>
+      <li><strong>{{t.f_gps_t}}</strong> {{t.f_gps_b}}</li>
+      <li><strong>{{t.f_audio_t}}</strong> {{t.f_audio_b}}</li>
+      <li><strong>{{t.f_car_t}}</strong> {{t.f_car_b}}</li>
+      <li><strong>{{t.f_review_t}}</strong> {{t.f_review_b}}</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">{{t.h_how}}</h2>
+    <h3>{{t.how_loop_t}}</h3>
+    <p>{{t.how_loop_b}}</p>
+    <h3>{{t.how_protect_t}}</h3>
+    <p>{{t.how_protect_b}}</p>
+    <h3>{{t.how_heat_t}}</h3>
+    <p>{{t.how_heat_b}}</p>
+    <h3>{{t.how_interrupt_t}}</h3>
+    <p>{{t.how_interrupt_b}}</p>
+    <h3>{{t.how_gps_t}}</h3>
+    <p>{{t.how_gps_b}}</p>
+  </section>
+
+  <section aria-labelledby="privacy">
+    <h2 id="privacy">{{t.h_privacy}}</h2>
+    <p>{{t.privacy_1}}</p>
+    <p>{{t.privacy_2}}</p>
+    <p><a href="https://skeldro.github.io/dashcam-privacy/" hreflang="en">{{t.privacy_link}}</a>{{privacy_lang_note}}</p>
+  </section>
+
+  <section aria-labelledby="notes">
+    <h2 id="notes">{{t.h_notes}}</h2>
+    <ul class="notes">
+      <li>{{t.note_heat}}</li>
+      <li>{{t.note_uninstall}}</li>
+      <li>{{t.note_law}}</li>
+{{note_app_english}}
+    </ul>
+  </section>
+
+  <section aria-labelledby="faq">
+    <h2 id="faq">{{t.h_faq}}</h2>
+    <dl>
+      <dt>{{t.q_size}}</dt>
+      <dd>{{t.a_size}}</dd>
+      <dt>{{t.q_screen}}</dt>
+      <dd>{{t.a_screen}}</dd>
+      <dt>{{t.q_power}}</dt>
+      <dd>{{t.a_power}}</dd>
+      <dt>{{t.q_internet}}</dt>
+      <dd>{{t.a_internet}}</dd>
+      <dt>{{t.q_where}}</dt>
+      <dd>{{t.a_where}}</dd>
+      <dt>{{t.q_cost}}</dt>
+      <dd>{{t.a_cost}}</dd>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <nav aria-label="{{t.languages}}">
+    <ul class="langs">
+{{lang_links}}
+    </ul>
+  </nav>
+  <!-- Each half is isolated so that, on a right-to-left page, the Latin words
+       of one do not run together with the other's. -->
+  <p><bdi><a href="/">{{t.made_by}}</a></bdi> &middot; <bdi>&copy; 2026 Solvern</bdi></p>
+  <p>{{t.no_trackers}}</p>
+</footer>
+
+</body>
+</html>

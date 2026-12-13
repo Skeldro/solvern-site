@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="zh-Hans" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashcam — Private Recorder：私密的安卓行车记录仪应用</title>
+<meta name="description" content="免费的 Android 应用，把手机变成行车记录仪。循环录像，支持前后摄像头和可选的 GPS 标记。无云端、无账号、无广告，视频只保存在你的手机上。">
+<link rel="canonical" href="https://solvern.dev/dashcam/zh-Hans/">
+<link rel="alternate" hreflang="en" href="https://solvern.dev/dashcam/">
+<link rel="alternate" hreflang="es" href="https://solvern.dev/dashcam/es/">
+<link rel="alternate" hreflang="fr" href="https://solvern.dev/dashcam/fr/">
+<link rel="alternate" hreflang="pt" href="https://solvern.dev/dashcam/pt/">
+<link rel="alternate" hreflang="pl" href="https://solvern.dev/dashcam/pl/">
+<link rel="alternate" hreflang="ru" href="https://solvern.dev/dashcam/ru/">
+<link rel="alternate" hreflang="uk" href="https://solvern.dev/dashcam/uk/">
+<link rel="alternate" hreflang="zh-Hans" href="https://solvern.dev/dashcam/zh-Hans/">
+<link rel="alternate" hreflang="ja" href="https://solvern.dev/dashcam/ja/">
+<link rel="alternate" hreflang="ko" href="https://solvern.dev/dashcam/ko/">
+<link rel="alternate" hreflang="ar" href="https://solvern.dev/dashcam/ar/">
+<link rel="alternate" hreflang="he" href="https://solvern.dev/dashcam/he/">
+<link rel="alternate" hreflang="x-default" href="https://solvern.dev/dashcam/">
+<meta property="og:title" content="Dashcam — Private Recorder：私密的安卓行车记录仪应用">
+<meta property="og:description" content="免费的 Android 应用，把手机变成行车记录仪。循环录像，支持前后摄像头和可选的 GPS 标记。无云端、无账号、无广告，视频只保存在你的手机上。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://solvern.dev/dashcam/zh-Hans/">
+<meta property="og:image" content="https://solvern.dev/dashcam/og.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6b62'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='21' fill='%23fbfaf8'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #fbfaf8;
+  --ink: #1a1a19;
+  --muted: #5c5b57;
+  --accent: #0f6b62;
+  --rule: #d9d6cf;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16171a;
+    --ink: #eceae5;
+    --muted: #a3a099;
+    --accent: #6fd3c2;
+    --rule: #34363b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0 auto;
+  max-width: 46rem;
+  padding: clamp(2rem, 7vw, 5rem) clamp(1.25rem, 6vw, 3rem) 3rem;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Nimbus Roman", "Liberation Serif", "DejaVu Serif", serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 40em) {
+  body { font-size: 1.125rem; }
+}
+
+.sans, h2, .langs {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.home {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.home a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.home a:hover {
+  color: var(--accent);
+}
+
+.app {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: clamp(2rem, 6vw, 3.5rem);
+}
+
+.app img {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 22%;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.875rem, 7.5vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+}
+
+.mark {
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  margin: 1.75rem 0 0;
+  background: var(--accent);
+}
+
+.lead {
+  margin: 2.25rem 0 0;
+}
+
+.status {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.get {
+  margin: 1.75rem 0 0;
+}
+
+.get a {
+  display: inline-block;
+  padding: 0.6rem 1.15rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.get a:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.shots {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(0.75rem, 3vw, 1.5rem);
+  margin: 2.75rem 0 0;
+}
+
+/* min-width lets the two shrink side by side on a narrow phone; without it a
+   flex item never goes below its own width and the second one is cut off. */
+.shots img {
+  display: block;
+  flex: 0 1 15rem;
+  min-width: 0;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+}
+
+main > section {
+  margin-top: clamp(3rem, 8vw, 4.5rem);
+}
+
+h2 {
+  margin: 0 0 1.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.features li + li,
+.notes li + li {
+  margin-top: 1.35rem;
+}
+
+h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+section p {
+  margin: 0;
+}
+
+section p + h3 {
+  margin-top: 1.6rem;
+}
+
+section p + p {
+  margin-top: 1.1rem;
+}
+
+strong, dt {
+  font-weight: 700;
+}
+
+dl {
+  margin: 0;
+}
+
+dt + dd {
+  margin: 0.3rem 0 0;
+}
+
+dd + dt {
+  margin-top: 1.6rem;
+}
+
+.aside {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+footer {
+  margin-top: clamp(3.5rem, 10vw, 6rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer p + p {
+  margin-top: 0.35rem;
+}
+
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin: 0.6rem 0 1.5rem;
+  font-size: 0.875rem;
+}
+
+.langs [aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Tracking pulls joined Arabic letters apart, and does nothing useful for
+   scripts without capitals. */
+:lang(ar) h2, :lang(he) h2 {
+  letter-spacing: 0;
+}
+</style>
+<!-- Structured data. The CSP in _headers admits this block by the SHA-256 of
+     its exact text; src/build.py recomputes every page's hash when it writes
+     the pages, so do not edit this file by hand (see README.md). -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "@id": "https://solvern.dev/dashcam/#app",
+  "name": "Dashcam — Private Recorder",
+  "url": "https://solvern.dev/dashcam/zh-Hans/",
+  "description": "免费的 Android 应用，把手机变成行车记录仪。循环录像，支持前后摄像头和可选的 GPS 标记。无云端、无账号、无广告，视频只保存在你的手机上。",
+  "operatingSystem": "Android",
+  "applicationCategory": "UtilitiesApplication",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "image": "https://solvern.dev/dashcam/icon.png",
+  "screenshot": [
+    "https://solvern.dev/dashcam/menu.png",
+    "https://solvern.dev/dashcam/settings.png"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://solvern.dev#org",
+    "name": "Solvern",
+    "url": "https://solvern.dev"
+  }
+}
+</script>
+</head>
+<body>
+
+<header>
+  <p class="home"><a href="/" lang="en" dir="ltr">Solvern</a></p>
+  <div class="app">
+    <img src="/dashcam/icon.png" width="192" height="192" alt="">
+    <h1 lang="en" dir="ltr">Dashcam — Private Recorder</h1>
+  </div>
+  <span class="mark" aria-hidden="true"></span>
+</header>
+
+<main>
+  <p class="lead">一款免费的 Android 行车记录仪应用，把手机变成行车记录仪，所有视频片段都只保存在手机里。没有云端，没有账号，没有广告。应用完全不使用互联网。</p>
+  <p class="status">即将登陆 Google Play。应用已于 2026 年 12 月 12 日提交，正在等待 Google 审核。</p>
+  <p class="status">免费，没有广告，也没有任何付费项目。需要 Android 8.0 或更高版本。</p>
+
+  <div class="shots">
+    <img src="/dashcam/menu.png" width="540" height="918" alt="应用的主界面，有开始录像、停止录像、查看以往录像、打开设置和支持应用的按钮。">
+    <img src="/dashcam/settings.png" width="540" height="918" loading="lazy" alt="设置界面：录像画质（480p、720p 或 1080p）、保留多少录像历史、片段时长和视频方向。">
+  </div>
+
+  <section aria-labelledby="features">
+    <h2 id="features">功能介绍</h2>
+    <ul class="features">
+      <li><strong>循环录像。</strong> 应用会把路况持续录入一块由你设定的固定存储空间，大小从 200 MB 到 16 GB。空间写满后，新的片段会替换最旧的片段，所以录像不会把手机存满。</li>
+      <li><strong>保护片段。</strong> 轻点一下，就能让某个片段不再参与循环覆盖，直到你自己删除它。受保护的片段有单独的列表。</li>
+      <li><strong>前后摄像头。</strong> 除了路况，也可以录下车内的情况，前提是手机支持同时使用两个摄像头。</li>
+      <li><strong>在后台持续录像。</strong> 屏幕关闭，或导航应用显示在前台时，录像照常进行，通知栏会提示正在录像。如果系统在行车途中终止了应用，应用会重新开始录像。</li>
+      <li><strong>画质与发热。</strong> 可选 480p、720p 或 1080p。手机发热时，应用会先关闭附加功能（前置摄像头和声音），再逐级降低视频画质，等手机降温后再恢复。主摄像头始终保持录像。</li>
+      <li><strong>可选的 GPS 标记。</strong> 每个片段都可以记住录制的地点。位置会显示在应用中，回放时也会叠加在视频画面上。</li>
+      <li><strong>可选的声音。</strong> 如果需要，可以在录像的同时录下声音。</li>
+      <li><strong>上车时询问你。</strong> 选好你的车的 Bluetooth，当手机连上它时，应用会询问是否开始录像，断开时询问是否停止。它只是询问：你轻点之前，不会自动开始或停止。</li>
+      <li><strong>查看与分享。</strong> 可以在应用里播放片段、给片段添加备注、分享和删除。片段按日期分组，也可以一次选择多个。</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">工作原理</h2>
+    <h3>循环录像</h3>
+    <p>视频会保存为一系列片段，每个片段 5 到 30 分钟，时长由你选择，摄像头在片段之间不会中断。所有片段加起来最多只占用你允许的空间，范围是 200 MB 到 16 GB。一旦总量超出，最旧的片段就会被删除以腾出空间，所以循环里始终是你最近的行车记录。应用还会为手机的可用空间保留一部分余量，不去动用：如果手机本身快没空间了，较旧的片段会更早被删除。最新的片段始终会保留。</p>
+    <h3>受保护的片段</h3>
+    <p>保护一个片段，就是把它从循环中取出。受保护的片段不计入循环的大小，也绝不会被自动删除：它会一直保留，直到你删除它，或把它放回循环。如果你在录像时进行保护，当时正在录的那个片段会在录完后保留下来。如果手机太满，放不下更多受保护的片段，应用会告诉你，并让该片段留在循环中。</p>
+    <h3>发热</h3>
+    <p>隔着挡风玻璃录像会让手机变热，所以应用会参考 Android 报告的发热等级。在常规设置下，手机过热时，应用会先暂停前置摄像头和声音。如果手机温度继续升高，应用会逐级降低视频画质，从 1080p 降到 720p，再降到 480p。通知会说明暂停了什么，手机降温后，一切都会自动恢复。主摄像头绝不会因为发热而停止。你也可以选择让手机在更热的情况下再暂停功能，或者什么都不暂停；应用在接受这两种选择之前会先提醒你，因为过热的手机可能会自行关机。</p>
+    <h3>录像被中断时</h3>
+    <p>视频在录制过程中每隔几秒就会写入存储，而不是等片段结束时才写入。如果电池耗尽或应用被关闭，只会丢失最后一两秒，未完成的片段会在你下次开始录像时出现在列表中。如果其他应用占用了摄像头，只要在几分钟之内摄像头重新空闲，录像就会继续。如果系统在行车途中关闭了应用，应用会尝试重新开始录像，如果没能成功，会告诉你。手机重启之后，只有你自己开始，录像才会开始。只要录像无法继续，应用就会停止，并显示一条通知。</p>
+    <h3>位置</h3>
+    <p>如果你打开位置功能，应用会在录像时大约每 30 秒记下一次手机的位置，并保存在片段旁边的一个小文本文件里。回放时，位置会显示在视频上方。分享片段时，这个文件会一起发送。关闭位置后，片段不带任何位置信息。</p>
+  </section>
+
+  <section aria-labelledby="privacy">
+    <h2 id="privacy">隐私</h2>
+    <p>应用没有联网权限，因此无法把任何内容发送到任何地方。没有账号，没有云端，没有广告，也没有数据统计。</p>
+    <p>视频、位置和备注都保存在手机上应用的私有存储中。只有当你自己分享时，片段才会离开手机。</p>
+    <p><a href="https://skeldro.github.io/dashcam-privacy/" hreflang="en">阅读隐私政策</a> <span class="aside">（英文）</span></p>
+  </section>
+
+  <section aria-labelledby="notes">
+    <h2 id="notes">须知</h2>
+    <ul class="notes">
+      <li>手机在阳光下透过挡风玻璃拍摄时会变热。在非常炎热的日子里，应用可能会降低视频画质，以便继续录像。720p 是推荐的均衡选择。</li>
+      <li>片段保存在应用内部。卸载应用会删除这些片段，所以请先分享你想保留的内容。</li>
+      <li>各地对在车内拍摄、尤其是对录音的规定并不相同。请了解你行驶所在地适用的规定。</li>
+      <li>应用本身的界面是英文的。</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="faq">
+    <h2 id="faq">常见问题</h2>
+    <dl>
+      <dt>能录多长时间的视频？</dt>
+      <dd>大致是 480p 每 GB 约 57 分钟，720p 约 24 分钟，1080p 约 14 分钟。这些数字只针对拍摄路况的摄像头；同时录制车内会占用更多空间。</dd>
+      <dt>关闭屏幕后还能录像吗？</dt>
+      <dd>可以。屏幕关闭、手机锁定或打开了其他应用时，录像都会继续。</dd>
+      <dt>如果行车途中手机关机了怎么办？</dt>
+      <dd>视频是边录边保存的，而不是在片段结束时才保存。到关机那一刻为止拍下的内容都会保留，并会在你下次开始录像时出现在你的片段列表中。</dd>
+      <dt>需要联网或账号吗？</dt>
+      <dd>不需要。它完全离线工作，也无需注册任何账号。</dd>
+      <dt>我的片段在哪里？</dt>
+      <dd>在手机上的应用内部。如果想把片段复制到别处，请使用片段列表中的 Share（分享）：片段会以标准的 MP4 文件发送，其他应用都能打开。</dd>
+      <dt>真的免费吗？</dt>
+      <dd>是的。没有广告，也没有任何付费项目。</dd>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <nav aria-label="本页的其他语言版本">
+    <ul class="langs">
+      <li><a href="/dashcam/" lang="en" dir="ltr" hreflang="en">English</a></li>
+      <li><a href="/dashcam/es/" lang="es" dir="ltr" hreflang="es">Español</a></li>
+      <li><a href="/dashcam/fr/" lang="fr" dir="ltr" hreflang="fr">Français</a></li>
+      <li><a href="/dashcam/pt/" lang="pt" dir="ltr" hreflang="pt">Português</a></li>
+      <li><a href="/dashcam/pl/" lang="pl" dir="ltr" hreflang="pl">Polski</a></li>
+      <li><a href="/dashcam/ru/" lang="ru" dir="ltr" hreflang="ru">Русский</a></li>
+      <li><a href="/dashcam/uk/" lang="uk" dir="ltr" hreflang="uk">Українська</a></li>
+      <li><span aria-current="page" lang="zh-Hans" dir="ltr">简体中文</span></li>
+      <li><a href="/dashcam/ja/" lang="ja" dir="ltr" hreflang="ja">日本語</a></li>
+      <li><a href="/dashcam/ko/" lang="ko" dir="ltr" hreflang="ko">한국어</a></li>
+      <li><a href="/dashcam/ar/" lang="ar" dir="rtl" hreflang="ar">العربية</a></li>
+      <li><a href="/dashcam/he/" lang="he" dir="rtl" hreflang="he">עברית</a></li>
+    </ul>
+  </nav>
+  <!-- Each half is isolated so that, on a right-to-left page, the Latin words
+       of one do not run together with the other's. -->
+  <p><bdi><a href="/">由 Solvern 制作</a></bdi> &middot; <bdi>&copy; 2026 Solvern</bdi></p>
+  <p>本网站不设置 Cookie，也不运行任何跟踪程序。</p>
+</footer>
+
+</body>
+</html>

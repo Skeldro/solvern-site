@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="pt" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashcam — Private Recorder: app de dashcam privado para Android</title>
+<meta name="description" content="App gratuito que transforma seu celular Android em dashcam (câmera veicular). Gravação em loop, duas câmeras, GPS opcional. Sem nuvem, conta nem anúncios.">
+<link rel="canonical" href="https://solvern.dev/dashcam/pt/">
+<link rel="alternate" hreflang="en" href="https://solvern.dev/dashcam/">
+<link rel="alternate" hreflang="es" href="https://solvern.dev/dashcam/es/">
+<link rel="alternate" hreflang="fr" href="https://solvern.dev/dashcam/fr/">
+<link rel="alternate" hreflang="pt" href="https://solvern.dev/dashcam/pt/">
+<link rel="alternate" hreflang="pl" href="https://solvern.dev/dashcam/pl/">
+<link rel="alternate" hreflang="ru" href="https://solvern.dev/dashcam/ru/">
+<link rel="alternate" hreflang="uk" href="https://solvern.dev/dashcam/uk/">
+<link rel="alternate" hreflang="zh-Hans" href="https://solvern.dev/dashcam/zh-Hans/">
+<link rel="alternate" hreflang="ja" href="https://solvern.dev/dashcam/ja/">
+<link rel="alternate" hreflang="ko" href="https://solvern.dev/dashcam/ko/">
+<link rel="alternate" hreflang="ar" href="https://solvern.dev/dashcam/ar/">
+<link rel="alternate" hreflang="he" href="https://solvern.dev/dashcam/he/">
+<link rel="alternate" hreflang="x-default" href="https://solvern.dev/dashcam/">
+<meta property="og:title" content="Dashcam — Private Recorder: app de dashcam privado para Android">
+<meta property="og:description" content="App gratuito que transforma seu celular Android em dashcam (câmera veicular). Gravação em loop, duas câmeras, GPS opcional. Sem nuvem, conta nem anúncios.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://solvern.dev/dashcam/pt/">
+<meta property="og:image" content="https://solvern.dev/dashcam/og.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6b62'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='21' fill='%23fbfaf8'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #fbfaf8;
+  --ink: #1a1a19;
+  --muted: #5c5b57;
+  --accent: #0f6b62;
+  --rule: #d9d6cf;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16171a;
+    --ink: #eceae5;
+    --muted: #a3a099;
+    --accent: #6fd3c2;
+    --rule: #34363b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0 auto;
+  max-width: 46rem;
+  padding: clamp(2rem, 7vw, 5rem) clamp(1.25rem, 6vw, 3rem) 3rem;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Nimbus Roman", "Liberation Serif", "DejaVu Serif", serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 40em) {
+  body { font-size: 1.125rem; }
+}
+
+.sans, h2, .langs {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.home {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.home a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.home a:hover {
+  color: var(--accent);
+}
+
+.app {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: clamp(2rem, 6vw, 3.5rem);
+}
+
+.app img {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 22%;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.875rem, 7.5vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+}
+
+.mark {
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  margin: 1.75rem 0 0;
+  background: var(--accent);
+}
+
+.lead {
+  margin: 2.25rem 0 0;
+}
+
+.status {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.get {
+  margin: 1.75rem 0 0;
+}
+
+.get a {
+  display: inline-block;
+  padding: 0.6rem 1.15rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.get a:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.shots {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(0.75rem, 3vw, 1.5rem);
+  margin: 2.75rem 0 0;
+}
+
+/* min-width lets the two shrink side by side on a narrow phone; without it a
+   flex item never goes below its own width and the second one is cut off. */
+.shots img {
+  display: block;
+  flex: 0 1 15rem;
+  min-width: 0;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+}
+
+main > section {
+  margin-top: clamp(3rem, 8vw, 4.5rem);
+}
+
+h2 {
+  margin: 0 0 1.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.features li + li,
+.notes li + li {
+  margin-top: 1.35rem;
+}
+
+h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+section p {
+  margin: 0;
+}
+
+section p + h3 {
+  margin-top: 1.6rem;
+}
+
+section p + p {
+  margin-top: 1.1rem;
+}
+
+strong, dt {
+  font-weight: 700;
+}
+
+dl {
+  margin: 0;
+}
+
+dt + dd {
+  margin: 0.3rem 0 0;
+}
+
+dd + dt {
+  margin-top: 1.6rem;
+}
+
+.aside {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+footer {
+  margin-top: clamp(3.5rem, 10vw, 6rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer p + p {
+  margin-top: 0.35rem;
+}
+
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin: 0.6rem 0 1.5rem;
+  font-size: 0.875rem;
+}
+
+.langs [aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Tracking pulls joined Arabic letters apart, and does nothing useful for
+   scripts without capitals. */
+:lang(ar) h2, :lang(he) h2 {
+  letter-spacing: 0;
+}
+</style>
+<!-- Structured data. The CSP in _headers admits this block by the SHA-256 of
+     its exact text; src/build.py recomputes every page's hash when it writes
+     the pages, so do not edit this file by hand (see README.md). -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "@id": "https://solvern.dev/dashcam/#app",
+  "name": "Dashcam — Private Recorder",
+  "url": "https://solvern.dev/dashcam/pt/",
+  "description": "App gratuito que transforma seu celular Android em dashcam (câmera veicular). Gravação em loop, duas câmeras, GPS opcional. Sem nuvem, conta nem anúncios.",
+  "operatingSystem": "Android",
+  "applicationCategory": "UtilitiesApplication",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "image": "https://solvern.dev/dashcam/icon.png",
+  "screenshot": [
+    "https://solvern.dev/dashcam/menu.png",
+    "https://solvern.dev/dashcam/settings.png"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://solvern.dev#org",
+    "name": "Solvern",
+    "url": "https://solvern.dev"
+  }
+}
+</script>
+</head>
+<body>
+
+<header>
+  <p class="home"><a href="/" lang="en" dir="ltr">Solvern</a></p>
+  <div class="app">
+    <img src="/dashcam/icon.png" width="192" height="192" alt="">
+    <h1 lang="en" dir="ltr">Dashcam — Private Recorder</h1>
+  </div>
+  <span class="mark" aria-hidden="true"></span>
+</header>
+
+<main>
+  <p class="lead">Um app gratuito para Android que transforma seu celular em uma dashcam e mantém cada vídeo no próprio aparelho. Sem nuvem, sem conta, sem anúncios. O app não usa a internet em nenhum momento.</p>
+  <p class="status">Em breve no Google Play. O app foi enviado em 12 de dezembro de 2026 e aguarda a análise do Google.</p>
+  <p class="status">Gratuito, sem anúncios e sem nada para comprar. Requer Android 8.0 ou mais recente.</p>
+
+  <div class="shots">
+    <img src="/dashcam/menu.png" width="540" height="918" alt="A tela principal do app, com botões para iniciar a gravação, parar a gravação, ver gravações anteriores, abrir as configurações e apoiar o app.">
+    <img src="/dashcam/settings.png" width="540" height="918" loading="lazy" alt="A tela de configurações: qualidade da gravação (480p, 720p ou 1080p), quanto histórico de gravação manter, duração dos vídeos e orientação do vídeo.">
+  </div>
+
+  <section aria-labelledby="features">
+    <h2 id="features">O que ele faz</h2>
+    <ul class="features">
+      <li><strong>Gravação em loop.</strong> Grava a estrada continuamente em um espaço de armazenamento fixo, que você escolhe, de 200 MB a 16 GB. Quando o espaço se esgota, os vídeos novos substituem os mais antigos, então a gravação nunca lota o seu celular.</li>
+      <li><strong>Proteger um vídeo.</strong> Um toque tira o vídeo do loop até que você mesmo o apague. Os vídeos protegidos ficam em uma lista própria.</li>
+      <li><strong>Câmeras frontal e traseira.</strong> Grave o interior do carro além da estrada, em celulares que conseguem usar as duas câmeras ao mesmo tempo.</li>
+      <li><strong>Continua gravando em segundo plano.</strong> Com a tela apagada ou um app de navegação na frente, a gravação continua, e uma notificação indica que ela está ativa. Se o sistema encerrar o app no meio de uma viagem, ele volta a gravar.</li>
+      <li><strong>Qualidade e calor.</strong> Escolha 480p, 720p ou 1080p. Se o celular esquentar, o app primeiro abre mão dos extras (a câmera frontal e o som), depois reduz a qualidade do vídeo aos poucos, e os restaura quando o aparelho esfria. A câmera principal continua gravando o tempo todo.</li>
+      <li><strong>Marcação por GPS opcional.</strong> Cada vídeo pode guardar o local onde foi gravado. A localização aparece no app e sobre o vídeo durante a reprodução.</li>
+      <li><strong>Som opcional.</strong> Grave o áudio junto com o vídeo, se quiser.</li>
+      <li><strong>Pergunta quando você entra no carro.</strong> Escolha o Bluetooth do seu carro, e o app sugere iniciar a gravação quando o celular se conecta a ele e parar quando se desconecta. Ele apenas pergunta: nada começa nem termina até você tocar.</li>
+      <li><strong>Revisar e compartilhar.</strong> Reproduza os vídeos, adicione notas, compartilhe e apague tudo dentro do app. Os vídeos são agrupados por dia, e você pode selecionar vários de uma vez.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">Como funciona</h2>
+    <h3>O loop de gravação</h3>
+    <p>O vídeo é salvo em uma série de vídeos de 5 a 30 minutos cada; você escolhe a duração, e a câmera continua gravando de um vídeo para o seguinte. Juntos, os vídeos só podem ocupar o espaço que você permitir, de 200 MB a 16 GB. Quando passam desse total, os vídeos mais antigos são apagados para abrir espaço, então o loop sempre guarda o que você dirigiu mais recentemente. O app também deixa intocada uma margem do espaço livre do celular: se o próprio celular estiver ficando sem espaço, os vídeos mais antigos são apagados mais cedo. O vídeo mais recente é sempre mantido.</p>
+    <h3>Vídeos protegidos</h3>
+    <p>Proteger um vídeo o tira do loop. Um vídeo protegido não conta para o tamanho do loop e nunca é apagado automaticamente: ele fica até que você o apague ou o devolva ao loop. Se você proteger durante a gravação, o vídeo que está sendo gravado naquele momento é mantido quando terminar. Se o celular estiver cheio demais para guardar mais um vídeo protegido, o app avisa e deixa o vídeo no loop.</p>
+    <h3>Calor</h3>
+    <p>Gravar vídeo atrás de um para-brisa esquenta o celular, então o app acompanha o nível de calor informado pelo Android. Na configuração regular, quando o celular esquenta demais, o app primeiro pausa a câmera frontal e o som. Se o celular esquentar ainda mais, ele reduz a qualidade do vídeo um passo de cada vez, de 1080p para 720p e para 480p. Uma notificação informa o que foi pausado, e tudo volta sozinho quando o celular esfria. A câmera principal nunca é interrompida por causa do calor. Você pode escolher deixar o celular esquentar mais antes de pausar qualquer coisa, ou não pausar nada; o app avisa antes de aceitar qualquer uma das duas opções, porque um celular que superaquece pode se desligar sozinho.</p>
+    <h3>Quando algo interrompe a gravação</h3>
+    <p>O vídeo é gravado no armazenamento a cada poucos segundos enquanto é filmado, e não só quando um vídeo termina. Se a bateria acabar ou o app for fechado, só se perde o último segundo ou dois, e o vídeo inacabado aparece na sua lista na próxima vez que você iniciar a gravação. Se outro app pegar a câmera, a gravação continua quando a câmera ficar livre de novo, desde que isso aconteça em poucos minutos. Se o sistema fechar o app durante uma viagem, o app tenta voltar a gravar e avisa se não conseguir. Depois que o celular é reiniciado, a gravação só começa quando você a inicia. Sempre que a gravação não puder continuar, o app para e mostra uma notificação.</p>
+    <h3>Localização</h3>
+    <p>Se você ativar a localização, o app registra a posição do celular mais ou menos a cada 30 segundos durante a gravação e a salva em um pequeno arquivo de texto ao lado do vídeo. Durante a reprodução, a posição aparece sobre o vídeo. Quando você compartilha um vídeo, esse arquivo é enviado junto. Com a localização desativada, os vídeos não levam nenhuma posição.</p>
+  </section>
+
+  <section aria-labelledby="privacy">
+    <h2 id="privacy">Privacidade</h2>
+    <p>O app não tem permissão de internet, então não consegue enviar nada para lugar nenhum. Não há conta, nuvem, publicidade nem análise de uso.</p>
+    <p>Vídeos, localizações e notas ficam no armazenamento privado do app, no seu celular. Um vídeo só sai do aparelho quando você mesmo o compartilha.</p>
+    <p><a href="https://skeldro.github.io/dashcam-privacy/" hreflang="en">Ler a política de privacidade</a> <span class="aside">(em inglês)</span></p>
+  </section>
+
+  <section aria-labelledby="notes">
+    <h2 id="notes">Bom saber</h2>
+    <ul class="notes">
+      <li>Um celular filmando através do para-brisa ao sol esquenta. Em dias muito quentes, o app pode reduzir a qualidade do vídeo para conseguir continuar gravando. 720p é o equilíbrio recomendado.</li>
+      <li>Os vídeos ficam dentro do app. Desinstalar o app apaga todos eles, então compartilhe antes o que você quiser guardar.</li>
+      <li>As regras sobre filmar de dentro de um carro, e especialmente sobre gravar som, variam de lugar para lugar. Confira o que vale onde você dirige.</li>
+      <li>As telas do app estão em inglês.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="faq">
+    <h2 id="faq">Perguntas</h2>
+    <dl>
+      <dt>Quanto vídeo cabe?</dt>
+      <dd>Aproximadamente 57 minutos por gigabyte em 480p, 24 minutos em 720p e 14 minutos em 1080p. Esses valores consideram só a câmera da estrada; gravar também o interior usa mais espaço.</dd>
+      <dt>Ele grava com a tela apagada?</dt>
+      <dd>Sim. A gravação continua com a tela apagada, com o celular bloqueado ou com outro app aberto.</dd>
+      <dt>E se o celular desligar no meio de uma viagem?</dt>
+      <dd>O vídeo é salvo enquanto é gravado, não só no fim de cada vídeo. O que foi filmado até aquele momento é mantido e aparece nos seus vídeos na próxima vez que você iniciar a gravação.</dd>
+      <dt>Precisa de internet ou de conta?</dt>
+      <dd>Não. Funciona totalmente offline, e não há nada para criar ou assinar.</dd>
+      <dt>Onde ficam os meus vídeos?</dt>
+      <dd>Dentro do app, no celular. Para copiar um vídeo para outro lugar, use Share (Compartilhar) na lista de vídeos: ele é enviado como um arquivo MP4 padrão, que outros apps conseguem abrir.</dd>
+      <dt>É gratuito mesmo?</dt>
+      <dd>Sim. Não há anúncios nem nada para comprar.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <nav aria-label="Esta página em outros idiomas">
+    <ul class="langs">
+      <li><a href="/dashcam/" lang="en" dir="ltr" hreflang="en">English</a></li>
+      <li><a href="/dashcam/es/" lang="es" dir="ltr" hreflang="es">Español</a></li>
+      <li><a href="/dashcam/fr/" lang="fr" dir="ltr" hreflang="fr">Français</a></li>
+      <li><span aria-current="page" lang="pt" dir="ltr">Português</span></li>
+      <li><a href="/dashcam/pl/" lang="pl" dir="ltr" hreflang="pl">Polski</a></li>
+      <li><a href="/dashcam/ru/" lang="ru" dir="ltr" hreflang="ru">Русский</a></li>
+      <li><a href="/dashcam/uk/" lang="uk" dir="ltr" hreflang="uk">Українська</a></li>
+      <li><a href="/dashcam/zh-Hans/" lang="zh-Hans" dir="ltr" hreflang="zh-Hans">简体中文</a></li>
+      <li><a href="/dashcam/ja/" lang="ja" dir="ltr" hreflang="ja">日本語</a></li>
+      <li><a href="/dashcam/ko/" lang="ko" dir="ltr" hreflang="ko">한국어</a></li>
+      <li><a href="/dashcam/ar/" lang="ar" dir="rtl" hreflang="ar">العربية</a></li>
+      <li><a href="/dashcam/he/" lang="he" dir="rtl" hreflang="he">עברית</a></li>
+    </ul>
+  </nav>
+  <!-- Each half is isolated so that, on a right-to-left page, the Latin words
+       of one do not run together with the other's. -->
+  <p><bdi><a href="/">Feito pela Solvern</a></bdi> &middot; <bdi>&copy; 2026 Solvern</bdi></p>
+  <p>Este site não define cookies e não usa rastreadores.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="uk" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashcam — Private Recorder: приватний відеореєстратор для Android</title>
+<meta name="description" content="Безплатний застосунок для Android: телефон стає відеореєстратором. Циклічний запис, дві камери, GPS за бажанням. Без хмари, акаунта й реклами, відео лишається на телефоні.">
+<link rel="canonical" href="https://solvern.dev/dashcam/uk/">
+<link rel="alternate" hreflang="en" href="https://solvern.dev/dashcam/">
+<link rel="alternate" hreflang="es" href="https://solvern.dev/dashcam/es/">
+<link rel="alternate" hreflang="fr" href="https://solvern.dev/dashcam/fr/">
+<link rel="alternate" hreflang="pt" href="https://solvern.dev/dashcam/pt/">
+<link rel="alternate" hreflang="pl" href="https://solvern.dev/dashcam/pl/">
+<link rel="alternate" hreflang="ru" href="https://solvern.dev/dashcam/ru/">
+<link rel="alternate" hreflang="uk" href="https://solvern.dev/dashcam/uk/">
+<link rel="alternate" hreflang="zh-Hans" href="https://solvern.dev/dashcam/zh-Hans/">
+<link rel="alternate" hreflang="ja" href="https://solvern.dev/dashcam/ja/">
+<link rel="alternate" hreflang="ko" href="https://solvern.dev/dashcam/ko/">
+<link rel="alternate" hreflang="ar" href="https://solvern.dev/dashcam/ar/">
+<link rel="alternate" hreflang="he" href="https://solvern.dev/dashcam/he/">
+<link rel="alternate" hreflang="x-default" href="https://solvern.dev/dashcam/">
+<meta property="og:title" content="Dashcam — Private Recorder: приватний відеореєстратор для Android">
+<meta property="og:description" content="Безплатний застосунок для Android: телефон стає відеореєстратором. Циклічний запис, дві камери, GPS за бажанням. Без хмари, акаунта й реклами, відео лишається на телефоні.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://solvern.dev/dashcam/uk/">
+<meta property="og:image" content="https://solvern.dev/dashcam/og.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6b62'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='21' fill='%23fbfaf8'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #fbfaf8;
+  --ink: #1a1a19;
+  --muted: #5c5b57;
+  --accent: #0f6b62;
+  --rule: #d9d6cf;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16171a;
+    --ink: #eceae5;
+    --muted: #a3a099;
+    --accent: #6fd3c2;
+    --rule: #34363b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0 auto;
+  max-width: 46rem;
+  padding: clamp(2rem, 7vw, 5rem) clamp(1.25rem, 6vw, 3rem) 3rem;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Nimbus Roman", "Liberation Serif", "DejaVu Serif", serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 40em) {
+  body { font-size: 1.125rem; }
+}
+
+.sans, h2, .langs {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.home {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.home a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.home a:hover {
+  color: var(--accent);
+}
+
+.app {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: clamp(2rem, 6vw, 3.5rem);
+}
+
+.app img {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 22%;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.875rem, 7.5vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+}
+
+.mark {
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  margin: 1.75rem 0 0;
+  background: var(--accent);
+}
+
+.lead {
+  margin: 2.25rem 0 0;
+}
+
+.status {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.get {
+  margin: 1.75rem 0 0;
+}
+
+.get a {
+  display: inline-block;
+  padding: 0.6rem 1.15rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.get a:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.shots {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(0.75rem, 3vw, 1.5rem);
+  margin: 2.75rem 0 0;
+}
+
+/* min-width lets the two shrink side by side on a narrow phone; without it a
+   flex item never goes below its own width and the second one is cut off. */
+.shots img {
+  display: block;
+  flex: 0 1 15rem;
+  min-width: 0;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+}
+
+main > section {
+  margin-top: clamp(3rem, 8vw, 4.5rem);
+}
+
+h2 {
+  margin: 0 0 1.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.features li + li,
+.notes li + li {
+  margin-top: 1.35rem;
+}
+
+h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+section p {
+  margin: 0;
+}
+
+section p + h3 {
+  margin-top: 1.6rem;
+}
+
+section p + p {
+  margin-top: 1.1rem;
+}
+
+strong, dt {
+  font-weight: 700;
+}
+
+dl {
+  margin: 0;
+}
+
+dt + dd {
+  margin: 0.3rem 0 0;
+}
+
+dd + dt {
+  margin-top: 1.6rem;
+}
+
+.aside {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+footer {
+  margin-top: clamp(3.5rem, 10vw, 6rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer p + p {
+  margin-top: 0.35rem;
+}
+
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin: 0.6rem 0 1.5rem;
+  font-size: 0.875rem;
+}
+
+.langs [aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Tracking pulls joined Arabic letters apart, and does nothing useful for
+   scripts without capitals. */
+:lang(ar) h2, :lang(he) h2 {
+  letter-spacing: 0;
+}
+</style>
+<!-- Structured data. The CSP in _headers admits this block by the SHA-256 of
+     its exact text; src/build.py recomputes every page's hash when it writes
+     the pages, so do not edit this file by hand (see README.md). -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "@id": "https://solvern.dev/dashcam/#app",
+  "name": "Dashcam — Private Recorder",
+  "url": "https://solvern.dev/dashcam/uk/",
+  "description": "Безплатний застосунок для Android: телефон стає відеореєстратором. Циклічний запис, дві камери, GPS за бажанням. Без хмари, акаунта й реклами, відео лишається на телефоні.",
+  "operatingSystem": "Android",
+  "applicationCategory": "UtilitiesApplication",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "image": "https://solvern.dev/dashcam/icon.png",
+  "screenshot": [
+    "https://solvern.dev/dashcam/menu.png",
+    "https://solvern.dev/dashcam/settings.png"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://solvern.dev#org",
+    "name": "Solvern",
+    "url": "https://solvern.dev"
+  }
+}
+</script>
+</head>
+<body>
+
+<header>
+  <p class="home"><a href="/" lang="en" dir="ltr">Solvern</a></p>
+  <div class="app">
+    <img src="/dashcam/icon.png" width="192" height="192" alt="">
+    <h1 lang="en" dir="ltr">Dashcam — Private Recorder</h1>
+  </div>
+  <span class="mark" aria-hidden="true"></span>
+</header>
+
+<main>
+  <p class="lead">Безплатний застосунок для Android, що перетворює ваш телефон на відеореєстратор і зберігає всі відео на самому телефоні. Без хмари, акаунта й реклами. Застосунок узагалі не користується інтернетом.</p>
+  <p class="status">Скоро в Google Play. Застосунок подано на перевірку 12 грудня 2026 року, і він чекає на рішення Google.</p>
+  <p class="status">Безплатно, без реклами й без платних функцій. Потрібен Android 8.0 або новіший.</p>
+
+  <div class="shots">
+    <img src="/dashcam/menu.png" width="540" height="918" alt="Головний екран застосунку з кнопками, щоб почати запис, зупинити запис, переглянути попередні записи, відкрити налаштування та підтримати застосунок.">
+    <img src="/dashcam/settings.png" width="540" height="918" loading="lazy" alt="Екран налаштувань: якість запису (480p, 720p або 1080p), обсяг збережених записів, тривалість відео та орієнтація зображення.">
+  </div>
+
+  <section aria-labelledby="features">
+    <h2 id="features">Що він робить</h2>
+    <ul class="features">
+      <li><strong>Циклічний запис.</strong> Він безперервно записує дорогу в обсяг пам&#x27;яті, який ви обираєте самі, від 200 MB до 16 GB. Коли місце закінчується, нові відео замінюють найстаріші, тож запис ніколи не переповнить телефон.</li>
+      <li><strong>Захист відео.</strong> Одне торкання виводить відео з циклу, доки ви самі його не видалите. Захищені відео мають окремий список.</li>
+      <li><strong>Передня й задня камери.</strong> Записуйте не лише дорогу, а й салон, якщо телефон уміє вмикати обидві камери одночасно.</li>
+      <li><strong>Запис триває у фоновому режимі.</strong> Коли екран вимкнено або поверх відкрито навігатор, запис не припиняється, а сповіщення показує, що він іде. Якщо система зупинить застосунок посеред поїздки, запис розпочнеться знову.</li>
+      <li><strong>Якість і нагрівання.</strong> Оберіть 480p, 720p або 1080p. Якщо телефон перегрівається, застосунок спершу вимикає додаткове (передню камеру й звук), потім крок за кроком знижує якість відео, а коли телефон охолоне, повертає все назад. Основна камера записує без перерви.</li>
+      <li><strong>GPS за бажанням.</strong> Кожне відео може запам&#x27;ятовувати, де його записано. Місце видно в застосунку та поверх відео під час перегляду.</li>
+      <li><strong>Звук за бажанням.</strong> Записуйте звук разом із відео, якщо хочете.</li>
+      <li><strong>Питає, коли ви сідаєте в авто.</strong> Оберіть Bluetooth свого авто, і застосунок запропонує почати запис, коли телефон до нього під&#x27;єднається, та зупинити, коли від&#x27;єднається. Він лише питає: нічого не починається й не зупиняється, доки ви не торкнетеся.</li>
+      <li><strong>Перегляд і поширення.</strong> Дивіться відео, додавайте до них нотатки, діліться ними та видаляйте їх просто в застосунку. Відео згруповано за днями, і можна вибрати одразу кілька.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">Як це працює</h2>
+    <h3>Цикл запису</h3>
+    <p>Відео зберігається як низка фрагментів по 5–30 хвилин кожен; тривалість обираєте ви, а камера працює без зупинки від одного фрагмента до наступного. Разом фрагменти можуть займати лише стільки місця, скільки ви дозволите, від 200 MB до 16 GB. Коли їхній загальний обсяг перевищує цей ліміт, найстаріші відео видаляються, щоб звільнити місце, тож у циклі завжди лежить ваша найсвіжіша поїздка. Застосунок також залишає недоторканим запас вільного місця на телефоні: якщо місце закінчується на самому телефоні, старіші відео видаляються раніше. Найновіше відео зберігається завжди.</p>
+    <h3>Захищені відео</h3>
+    <p>Захист виводить відео з циклу. Захищене відео не враховується в обсязі циклу й ніколи не видаляється автоматично: воно лишається, доки ви самі його не видалите або не повернете в цикл. Якщо ви захищаєте відео під час запису, те відео, що записується в цю мить, буде збережено після його завершення. Якщо на телефоні замало місця для ще одного захищеного відео, застосунок повідомить вам про це й залишить відео в циклі.</p>
+    <h3>Нагрівання</h3>
+    <p>Запис відео крізь лобове скло нагріває телефон, тому застосунок стежить за рівнем нагрівання, який повідомляє Android. У звичайному режимі, коли телефон перегрівається, застосунок спершу призупиняє передню камеру та звук. Якщо телефон нагрівається ще сильніше, він знижує якість відео крок за кроком: з 1080p до 720p, а потім до 480p. Сповіщення повідомляє, що саме призупинено, а коли телефон охолоне, усе повертається само. Основна камера ніколи не зупиняється через нагрівання. Ви можете дозволити телефону нагріватися сильніше, перш ніж щось призупиниться, або не призупиняти нічого взагалі; застосунок попереджає вас, перш ніж прийняти будь-який із цих варіантів, адже телефон, що перегрівається, може вимкнутися сам.</p>
+    <h3>Коли щось перериває запис</h3>
+    <p>Відео записується на пристрій кожні кілька секунд просто під час запису, а не наприкінці фрагмента. Якщо батарея сяде або застосунок закриють, буде втрачено лише останню секунду чи дві, а незавершене відео з&#x27;явиться у вашому списку, коли ви наступного разу почнете запис. Якщо камеру займе інший застосунок, запис триватиме далі, щойно камера звільниться, за умови що це станеться протягом кількох хвилин. Якщо система закриє застосунок під час поїздки, він спробує знову почати запис і повідомить вас, якщо не зміг. Після перезавантаження телефона запис починається лише тоді, коли ви його запустите. Щоразу, коли запис не може тривати, застосунок зупиняється й показує сповіщення.</p>
+    <h3>Місцезнаходження</h3>
+    <p>Якщо ви ввімкнете визначення місцезнаходження, застосунок під час запису приблизно кожні 30 секунд занотовує розташування телефона й зберігає його в невеликому текстовому файлі поруч із відео. Під час перегляду розташування показується поверх відео. Коли ви ділитеся відео, цей файл надсилається разом із ним. Якщо визначення місцезнаходження вимкнено, відео не містять жодних відомостей про розташування.</p>
+  </section>
+
+  <section aria-labelledby="privacy">
+    <h2 id="privacy">Приватність</h2>
+    <p>Застосунок не має дозволу на доступ до інтернету, тож не може нікуди нічого надіслати. Тут немає ні акаунта, ні хмари, ні реклами, ні аналітики.</p>
+    <p>Відео, місця й нотатки лишаються у приватному сховищі застосунку на вашому телефоні. Відео залишає телефон, лише коли ви самі ним ділитеся.</p>
+    <p><a href="https://skeldro.github.io/dashcam-privacy/" hreflang="en">Прочитати політику приватності</a> <span class="aside">(англійською)</span></p>
+  </section>
+
+  <section aria-labelledby="notes">
+    <h2 id="notes">Корисно знати</h2>
+    <ul class="notes">
+      <li>Телефон, що знімає крізь лобове скло на сонці, нагрівається. У спекотні дні застосунок може знизити якість відео, щоб запис не переривався. Рекомендований баланс — 720p.</li>
+      <li>Відео зберігаються всередині застосунку. Якщо його видалити, вони зникнуть, тож спершу поділіться всім, що хочете залишити.</li>
+      <li>Правила щодо зйомки з автомобіля, а особливо щодо запису звуку, різняться залежно від місця. З&#x27;ясуйте, що діє там, де ви їздите.</li>
+      <li>Екрани самого застосунку англійською мовою.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="faq">
+    <h2 id="faq">Запитання</h2>
+    <dl>
+      <dt>Скільки відео вміщається?</dt>
+      <dd>Приблизно 57 хвилин на гігабайт у 480p, 24 хвилини у 720p і 14 хвилин у 1080p. Ці значення стосуються лише камери, що знімає дорогу; якщо записувати ще й салон, місця піде більше.</dd>
+      <dt>Чи записує він з вимкненим екраном?</dt>
+      <dd>Так. Запис триває з вимкненим екраном, із заблокованим телефоном або коли відкрито інший застосунок.</dd>
+      <dt>Що, якщо телефон вимкнеться посеред поїздки?</dt>
+      <dd>Відео зберігається в міру запису, а не наприкінці відео. Усе, що встигли зняти до цього моменту, збережеться й з&#x27;явиться у ваших відео, коли ви наступного разу почнете запис.</dd>
+      <dt>Чи потрібні інтернет або акаунт?</dt>
+      <dd>Ні. Він повністю працює офлайн, і реєструватися ніде не треба.</dd>
+      <dt>Де мої відео?</dt>
+      <dd>Усередині застосунку, на телефоні. Щоб скопіювати відео кудись інде, скористайтеся кнопкою Share (Поділитися) у списку відео: воно надсилається як звичайний файл MP4, який можуть відкрити інші застосунки.</dd>
+      <dt>Він справді безплатний?</dt>
+      <dd>Так. Тут немає реклами й нічого не треба купувати.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <nav aria-label="Ця сторінка іншими мовами">
+    <ul class="langs">
+      <li><a href="/dashcam/" lang="en" dir="ltr" hreflang="en">English</a></li>
+      <li><a href="/dashcam/es/" lang="es" dir="ltr" hreflang="es">Español</a></li>
+      <li><a href="/dashcam/fr/" lang="fr" dir="ltr" hreflang="fr">Français</a></li>
+      <li><a href="/dashcam/pt/" lang="pt" dir="ltr" hreflang="pt">Português</a></li>
+      <li><a href="/dashcam/pl/" lang="pl" dir="ltr" hreflang="pl">Polski</a></li>
+      <li><a href="/dashcam/ru/" lang="ru" dir="ltr" hreflang="ru">Русский</a></li>
+      <li><span aria-current="page" lang="uk" dir="ltr">Українська</span></li>
+      <li><a href="/dashcam/zh-Hans/" lang="zh-Hans" dir="ltr" hreflang="zh-Hans">简体中文</a></li>
+      <li><a href="/dashcam/ja/" lang="ja" dir="ltr" hreflang="ja">日本語</a></li>
+      <li><a href="/dashcam/ko/" lang="ko" dir="ltr" hreflang="ko">한국어</a></li>
+      <li><a href="/dashcam/ar/" lang="ar" dir="rtl" hreflang="ar">العربية</a></li>
+      <li><a href="/dashcam/he/" lang="he" dir="rtl" hreflang="he">עברית</a></li>
+    </ul>
+  </nav>
+  <!-- Each half is isolated so that, on a right-to-left page, the Latin words
+       of one do not run together with the other's. -->
+  <p><bdi><a href="/">Створив Solvern</a></bdi> &middot; <bdi>&copy; 2026 Solvern</bdi></p>
+  <p>Цей сайт не встановлює cookie і не використовує трекерів.</p>
+</footer>
+
+</body>
+</html>

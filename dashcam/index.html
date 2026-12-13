@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashcam — Private Recorder: a private dashcam app for Android</title>
+<meta name="description" content="A free Android app that turns your phone into a dashcam. Loop recording, front and back cameras, optional GPS tagging. No cloud, no account, no ads: footage stays on your phone.">
+<link rel="canonical" href="https://solvern.dev/dashcam/">
+<link rel="alternate" hreflang="en" href="https://solvern.dev/dashcam/">
+<link rel="alternate" hreflang="es" href="https://solvern.dev/dashcam/es/">
+<link rel="alternate" hreflang="fr" href="https://solvern.dev/dashcam/fr/">
+<link rel="alternate" hreflang="pt" href="https://solvern.dev/dashcam/pt/">
+<link rel="alternate" hreflang="pl" href="https://solvern.dev/dashcam/pl/">
+<link rel="alternate" hreflang="ru" href="https://solvern.dev/dashcam/ru/">
+<link rel="alternate" hreflang="uk" href="https://solvern.dev/dashcam/uk/">
+<link rel="alternate" hreflang="zh-Hans" href="https://solvern.dev/dashcam/zh-Hans/">
+<link rel="alternate" hreflang="ja" href="https://solvern.dev/dashcam/ja/">
+<link rel="alternate" hreflang="ko" href="https://solvern.dev/dashcam/ko/">
+<link rel="alternate" hreflang="ar" href="https://solvern.dev/dashcam/ar/">
+<link rel="alternate" hreflang="he" href="https://solvern.dev/dashcam/he/">
+<link rel="alternate" hreflang="x-default" href="https://solvern.dev/dashcam/">
+<meta property="og:title" content="Dashcam — Private Recorder: a private dashcam app for Android">
+<meta property="og:description" content="A free Android app that turns your phone into a dashcam. Loop recording, front and back cameras, optional GPS tagging. No cloud, no account, no ads: footage stays on your phone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://solvern.dev/dashcam/">
+<meta property="og:image" content="https://solvern.dev/dashcam/og.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6b62'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='21' fill='%23fbfaf8'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #fbfaf8;
+  --ink: #1a1a19;
+  --muted: #5c5b57;
+  --accent: #0f6b62;
+  --rule: #d9d6cf;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16171a;
+    --ink: #eceae5;
+    --muted: #a3a099;
+    --accent: #6fd3c2;
+    --rule: #34363b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0 auto;
+  max-width: 46rem;
+  padding: clamp(2rem, 7vw, 5rem) clamp(1.25rem, 6vw, 3rem) 3rem;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Nimbus Roman", "Liberation Serif", "DejaVu Serif", serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 40em) {
+  body { font-size: 1.125rem; }
+}
+
+.sans, h2, .langs {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.home {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.home a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.home a:hover {
+  color: var(--accent);
+}
+
+.app {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: clamp(2rem, 6vw, 3.5rem);
+}
+
+.app img {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 22%;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.875rem, 7.5vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+}
+
+.mark {
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  margin: 1.75rem 0 0;
+  background: var(--accent);
+}
+
+.lead {
+  margin: 2.25rem 0 0;
+}
+
+.status {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.get {
+  margin: 1.75rem 0 0;
+}
+
+.get a {
+  display: inline-block;
+  padding: 0.6rem 1.15rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.get a:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.shots {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(0.75rem, 3vw, 1.5rem);
+  margin: 2.75rem 0 0;
+}
+
+/* min-width lets the two shrink side by side on a narrow phone; without it a
+   flex item never goes below its own width and the second one is cut off. */
+.shots img {
+  display: block;
+  flex: 0 1 15rem;
+  min-width: 0;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+}
+
+main > section {
+  margin-top: clamp(3rem, 8vw, 4.5rem);
+}
+
+h2 {
+  margin: 0 0 1.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.features li + li,
+.notes li + li {
+  margin-top: 1.35rem;
+}
+
+h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+section p {
+  margin: 0;
+}
+
+section p + h3 {
+  margin-top: 1.6rem;
+}
+
+section p + p {
+  margin-top: 1.1rem;
+}
+
+strong, dt {
+  font-weight: 700;
+}
+
+dl {
+  margin: 0;
+}
+
+dt + dd {
+  margin: 0.3rem 0 0;
+}
+
+dd + dt {
+  margin-top: 1.6rem;
+}
+
+.aside {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+footer {
+  margin-top: clamp(3.5rem, 10vw, 6rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer p + p {
+  margin-top: 0.35rem;
+}
+
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin: 0.6rem 0 1.5rem;
+  font-size: 0.875rem;
+}
+
+.langs [aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Tracking pulls joined Arabic letters apart, and does nothing useful for
+   scripts without capitals. */
+:lang(ar) h2, :lang(he) h2 {
+  letter-spacing: 0;
+}
+</style>
+<!-- Structured data. The CSP in _headers admits this block by the SHA-256 of
+     its exact text; src/build.py recomputes every page's hash when it writes
+     the pages, so do not edit this file by hand (see README.md). -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "@id": "https://solvern.dev/dashcam/#app",
+  "name": "Dashcam — Private Recorder",
+  "url": "https://solvern.dev/dashcam/",
+  "description": "A free Android app that turns your phone into a dashcam. Loop recording, front and back cameras, optional GPS tagging. No cloud, no account, no ads: footage stays on your phone.",
+  "operatingSystem": "Android",
+  "applicationCategory": "UtilitiesApplication",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "image": "https://solvern.dev/dashcam/icon.png",
+  "screenshot": [
+    "https://solvern.dev/dashcam/menu.png",
+    "https://solvern.dev/dashcam/settings.png"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://solvern.dev#org",
+    "name": "Solvern",
+    "url": "https://solvern.dev"
+  }
+}
+</script>
+</head>
+<body>
+
+<header>
+  <p class="home"><a href="/" lang="en" dir="ltr">Solvern</a></p>
+  <div class="app">
+    <img src="/dashcam/icon.png" width="192" height="192" alt="">
+    <h1 lang="en" dir="ltr">Dashcam — Private Recorder</h1>
+  </div>
+  <span class="mark" aria-hidden="true"></span>
+</header>
+
+<main>
+  <p class="lead">A free Android app that turns your phone into a dashcam and keeps every clip on the phone. No cloud, no account, no ads. The app does not use the internet at all.</p>
+  <p class="status">Coming to Google Play. The app was submitted on 12 December 2026 and is waiting for Google&#x27;s review.</p>
+  <p class="status">Free, with no ads and nothing to buy. Needs Android 8.0 or newer.</p>
+
+  <div class="shots">
+    <img src="/dashcam/menu.png" width="540" height="918" alt="The app&#x27;s main screen, with buttons to start recording, stop recording, view previous recordings, open settings and support the app.">
+    <img src="/dashcam/settings.png" width="540" height="918" loading="lazy" alt="The settings screen: recording quality (480p, 720p or 1080p), how much recording history to keep, clip length and video orientation.">
+  </div>
+
+  <section aria-labelledby="features">
+    <h2 id="features">What it does</h2>
+    <ul class="features">
+      <li><strong>Loop recording.</strong> It records the road continuously into a fixed amount of storage that you choose, from 200 MB to 16 GB. When that is full, new clips replace the oldest ones, so recording never fills up your phone.</li>
+      <li><strong>Protect a clip.</strong> One tap keeps a clip out of the loop until you delete it yourself. Protected clips have their own list.</li>
+      <li><strong>Front and back cameras.</strong> Record the cabin as well as the road, on phones that can run both cameras at once.</li>
+      <li><strong>Keeps recording in the background.</strong> With the screen off or a navigation app in front, recording carries on, and a notification shows that it is running. If the system stops the app in the middle of a drive, it starts recording again.</li>
+      <li><strong>Quality and heat.</strong> Choose 480p, 720p or 1080p. If the phone gets hot, the app first drops the extras (the front camera and sound), then lowers the video quality step by step, and brings them back once the phone cools. The main camera keeps recording throughout.</li>
+      <li><strong>Optional GPS tagging.</strong> Each clip can remember where it was recorded. The location is shown in the app and over the video during playback.</li>
+      <li><strong>Optional sound.</strong> Record audio along with the video if you want it.</li>
+      <li><strong>Asks when you get in the car.</strong> Choose your car&#x27;s Bluetooth, and the app offers to start recording when the phone connects to it and to stop when it disconnects. It only asks: nothing starts or stops until you tap.</li>
+      <li><strong>Review and share.</strong> Play clips, add notes to them, share them and delete them in the app. Clips are grouped by day, and you can select several at once.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How it works</h2>
+    <h3>The recording loop</h3>
+    <p>Video is saved as a series of clips, each 5 to 30 minutes long; you choose the length, and the camera keeps running from one clip to the next. Together the clips may take up only as much space as you allow, from 200 MB to 16 GB. Once they add up to more than that, the oldest clips are deleted to make room, so the loop always holds your most recent driving. The app also leaves a margin of the phone&#x27;s free space untouched: if the phone itself is running out of space, older clips are deleted sooner. The newest clip is always kept.</p>
+    <h3>Protected clips</h3>
+    <p>Protecting a clip takes it out of the loop. A protected clip does not count toward the loop&#x27;s size and is never deleted automatically: it stays until you delete it or put it back in the loop. If you protect while recording, the clip being recorded at that moment is kept once it finishes. If the phone is too full to hold another protected clip, the app tells you and leaves the clip in the loop.</p>
+    <h3>Heat</h3>
+    <p>Recording video behind a windscreen warms a phone, so the app follows the heat level that Android reports. On the regular setting, when the phone runs hot the app first pauses the front camera and sound. If the phone gets hotter still, it lowers the video quality one step at a time, from 1080p to 720p to 480p. A notification says what was paused, and everything comes back by itself once the phone has cooled. The main camera is never stopped because of heat. You can choose to let the phone run hotter before anything is paused, or to pause nothing at all; the app warns you before it accepts either, because a phone that overheats may switch itself off.</p>
+    <h3>When something interrupts recording</h3>
+    <p>Video is written to storage every couple of seconds as it is recorded, not when a clip ends. If the battery dies or the app is closed, only the last second or two is lost, and the unfinished clip shows up in your list the next time you start recording. If another app takes the camera, recording carries on when the camera is free again, as long as that happens within a few minutes. If the system closes the app during a drive, the app tries to start recording again and tells you if it could not. After the phone has been restarted, recording begins only when you start it. Whenever recording cannot continue, the app stops and shows a notification.</p>
+    <h3>Location</h3>
+    <p>If you turn location on, the app notes the phone&#x27;s position about every 30 seconds while recording and saves it in a small text file next to the clip. During playback the position is shown over the video. When you share a clip, that file is sent along with it. With location off, clips carry no position at all.</p>
+  </section>
+
+  <section aria-labelledby="privacy">
+    <h2 id="privacy">Privacy</h2>
+    <p>The app has no internet permission, so it cannot send anything anywhere. There is no account, no cloud, no advertising and no analytics.</p>
+    <p>Video, locations and notes stay in the app&#x27;s private storage on your phone. A clip leaves the phone only when you share it yourself.</p>
+    <p><a href="https://skeldro.github.io/dashcam-privacy/" hreflang="en">Read the privacy policy</a></p>
+  </section>
+
+  <section aria-labelledby="notes">
+    <h2 id="notes">Good to know</h2>
+    <ul class="notes">
+      <li>A phone filming through a windscreen in the sun gets warm. On very hot days the app may lower the video quality so that it can keep recording. 720p is the recommended balance.</li>
+      <li>Clips live inside the app. Uninstalling the app deletes them, so share anything you want to keep first.</li>
+      <li>The rules on filming from a car, and especially on recording sound, differ from place to place. Check what applies where you drive.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="faq">
+    <h2 id="faq">Questions</h2>
+    <dl>
+      <dt>How much video fits?</dt>
+      <dd>Roughly 57 minutes per gigabyte at 480p, 24 minutes at 720p and 14 minutes at 1080p. These figures are for the road camera alone; recording the cabin as well uses more.</dd>
+      <dt>Does it record with the screen off?</dt>
+      <dd>Yes. Recording continues with the screen off, with the phone locked, or with another app open.</dd>
+      <dt>What if the phone shuts down in the middle of a drive?</dt>
+      <dd>Video is saved as it is recorded, not at the end of a clip. What was filmed up to that moment is kept, and it appears in your clips the next time you start recording.</dd>
+      <dt>Does it need internet or an account?</dt>
+      <dd>No. It works fully offline, and there is nothing to sign up for.</dd>
+      <dt>Where are my clips?</dt>
+      <dd>Inside the app, on the phone. To copy a clip somewhere else, use Share in the clip list: it is sent as a standard MP4 file that other apps can open.</dd>
+      <dt>Is it really free?</dt>
+      <dd>Yes. There are no ads and nothing to buy.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <nav aria-label="This page in other languages">
+    <ul class="langs">
+      <li><span aria-current="page" lang="en" dir="ltr">English</span></li>
+      <li><a href="/dashcam/es/" lang="es" dir="ltr" hreflang="es">Español</a></li>
+      <li><a href="/dashcam/fr/" lang="fr" dir="ltr" hreflang="fr">Français</a></li>
+      <li><a href="/dashcam/pt/" lang="pt" dir="ltr" hreflang="pt">Português</a></li>
+      <li><a href="/dashcam/pl/" lang="pl" dir="ltr" hreflang="pl">Polski</a></li>
+      <li><a href="/dashcam/ru/" lang="ru" dir="ltr" hreflang="ru">Русский</a></li>
+      <li><a href="/dashcam/uk/" lang="uk" dir="ltr" hreflang="uk">Українська</a></li>
+      <li><a href="/dashcam/zh-Hans/" lang="zh-Hans" dir="ltr" hreflang="zh-Hans">简体中文</a></li>
+      <li><a href="/dashcam/ja/" lang="ja" dir="ltr" hreflang="ja">日本語</a></li>
+      <li><a href="/dashcam/ko/" lang="ko" dir="ltr" hreflang="ko">한국어</a></li>
+      <li><a href="/dashcam/ar/" lang="ar" dir="rtl" hreflang="ar">العربية</a></li>
+      <li><a href="/dashcam/he/" lang="he" dir="rtl" hreflang="he">עברית</a></li>
+    </ul>
+  </nav>
+  <!-- Each half is isolated so that, on a right-to-left page, the Latin words
+       of one do not run together with the other's. -->
+  <p><bdi><a href="/">Made by Solvern</a></bdi> &middot; <bdi>&copy; 2026 Solvern</bdi></p>
+  <p>This site sets no cookies and runs no trackers.</p>
+</footer>
+
+</body>
+</html>

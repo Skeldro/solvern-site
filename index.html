@@ -154,9 +154,9 @@ footer p + p {
 <!-- Structured data: the same Organization node weeksort.com names as its
      publisher, and the product by the @id weeksort.com gives it. The CSP in
      _headers admits this block by the SHA-256 of its exact text, so after any
-     change between the two tags, recompute the hash there (the command is in
-     _headers). Browsers would not notice a stale hash; validators that hold
-     the block to the CSP would report it. -->
+     change between the two tags, run python3 src/build.py, which recomputes
+     the hash there. Browsers would not notice a stale hash; validators that
+     hold the block to the CSP would report it. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -166,7 +166,10 @@ footer p + p {
       "@id": "https://solvern.dev#org",
       "name": "Solvern",
       "url": "https://solvern.dev",
-      "owns": { "@id": "https://weeksort.com#software" }
+      "owns": [
+        { "@id": "https://weeksort.com#software" },
+        { "@id": "https://solvern.dev/dashcam/#app" }
+      ]
     },
     {
       "@type": "SoftwareApplication",
@@ -175,6 +178,15 @@ footer p + p {
       "url": "https://weeksort.com/",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web, Android",
+      "publisher": { "@id": "https://solvern.dev#org" }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://solvern.dev/dashcam/#app",
+      "name": "Dashcam — Private Recorder",
+      "url": "https://solvern.dev/dashcam/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Android",
       "publisher": { "@id": "https://solvern.dev#org" }
     }
   ]
@@ -205,6 +217,16 @@ footer p + p {
       <li>
         <p><strong>Safety and compliance tracking</strong> for garages, workshops, bakeries and small factories: the schedules, checklists, reminders and evidence a safety officer has to keep.</p>
         <p class="status">In the works.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="apps">
+    <h2 id="apps">Also from Solvern</h2>
+    <ul>
+      <li>
+        <p><strong><a href="/dashcam/">Dashcam &mdash; Private Recorder</a></strong> is a free Android app that turns a phone into a dashcam and keeps every clip on the phone: no cloud, no account, no ads.</p>
+        <p class="status">Submitted to Google Play on 12 December 2026 and waiting for Google&rsquo;s review. Its page is available in twelve languages.</p>
       </li>
     </ul>
   </section>
